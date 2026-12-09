@@ -17,7 +17,7 @@
 
 | 🧭 Plan | 📚 Learn | ⏱️ Focus |
 | --- | --- | --- |
-| Daily overview, weekly planner, workload snapshot, exam countdown, and a day plan shaped to your available time. | Courses, milestones, searchable notes, flashcards, and a persistent review queue. | 25- or 50-minute sessions, task linking, fullscreen focus, weekly insights, and learning streaks. |
+| Daily overview, weekly planner, workload snapshot, exam countdown, and a day plan shaped to your available time. | Courses, milestones, searchable notes, flashcards, and a persistent review queue. | 15/25/45/60-minute presets, an animated progress ring, a personal daily focus target, task linking, fullscreen focus, weekly insights, and learning streaks. |
 
 Your day plan ranks open work by urgency and importance, then carries the selected sequence into your daily overview and focus queue. Due dates stay untouched, and the plan can change whenever your day does.
 
