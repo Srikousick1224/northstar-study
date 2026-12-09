@@ -1,0 +1,11 @@
+{
+  "name": "Northstar Study",
+  "short_name": "Northstar",
+  "description": "A calmer, smarter study system.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f3ee",
+  "theme_color": "#1d2031",
+  "icons": [{ "src": "/mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
+
