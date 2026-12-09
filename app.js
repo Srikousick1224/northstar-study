@@ -74,7 +74,7 @@
       ],
       studyLog: weekDates().map((date, index) => ({ date, minutes: [38, 52, 42, 65, 54, 72, 48][index] })),
       streak: 8,
-      focus: { duration: 25, remaining: 1500, running: false, endAt: null, taskId: 't2', sessions: 2 }
+      focus: { duration: 25, remaining: 1500, running: false, endAt: null, taskId: 't2', sessions: 2, dailyGoal: 90 }
     };
   };
 
@@ -283,7 +283,11 @@
     const content = $('#pageContent');
     const screens = { overview: renderOverview, planner: renderPlanner, courses: renderCourses, notes: renderNotes, flashcards: renderFlashcards, focus: renderFocus, insights: renderInsights, settings: renderSettings };
     content.innerHTML = (screens[view] || renderOverview)();
-    if (view === 'focus' && state.focus.running) updateClock();
+    if (view === 'focus') {
+      renderFocusPresets();
+      renderFocusGoal();
+      renderFocusRing();
+    }
   }
 
   function setView(next) {
@@ -291,6 +295,10 @@
     view = next;
     $('#sidebar').classList.remove('open');
     render();
+    const page = $('#pageContent');
+    page.classList.remove('view-enter');
+    void page.offsetWidth;
+    page.classList.add('view-enter');
     $('#pageContent').focus({ preventScroll: true });
   }
 
@@ -416,7 +424,79 @@
 
   function updateClock() {
     const clock = $('#focusClock');
-    if (clock) clock.textContent = clockText(timerRemaining());
+    const remaining = timerRemaining();
+    if (clock) clock.textContent = clockText(remaining);
+    const progress = $('#focusProgress');
+    if (progress) {
+      const total = Math.max(1, Number(state.focus.duration) || 25) * 60;
+      const ratio = Math.min(1, Math.max(0, 1 - remaining / total));
+      const circumference = 2 * Math.PI * 94;
+      progress.style.strokeDasharray = String(circumference);
+      progress.style.strokeDashoffset = String(circumference * (1 - ratio));
+    }
+  }
+
+  function renderFocusPresets() {
+    const root = $('.timer-lengths');
+    if (!root) return;
+    const selected = Number(state.focus.duration) || 25;
+    root.replaceChildren(...[15, 25, 45, 60].map(minutes => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = selected === minutes ? 'active' : '';
+      button.dataset.action = 'focus-length';
+      button.dataset.value = String(minutes);
+      button.setAttribute('aria-pressed', String(selected === minutes));
+      button.textContent = minutes + ' min';
+      return button;
+    }));
+  }
+
+  function renderFocusGoal() {
+    const summary = $('.planner-summary');
+    if (!summary) return;
+    const choices = [30, 60, 90, 120, 180, 240];
+    let goal = Number(state.focus.dailyGoal) || 90;
+    if (!choices.includes(goal)) {
+      goal = 90;
+      state.focus.dailyGoal = goal;
+      save();
+    }
+    const minutes = Math.max(0, Number(logFor(todayISO())) || 0);
+    const progress = Math.min(100, Math.round(minutes / goal * 100));
+    const remaining = Math.max(0, goal - minutes);
+    const options = choices.map(value => '<option value="' + value + '"' + (value === goal ? ' selected' : '') + '>' + value + ' min</option>').join('');
+    const message = remaining ? remaining + ' minutes to your target' : 'Daily target reached. Nice work.';
+    summary.insertAdjacentHTML('beforeend',
+      '<section class="focus-goal" aria-label="Daily focus target">' +
+        '<div class="focus-goal-heading"><span><strong>Daily focus target</strong><small>' + message + '</small></span><b>' + progress + '%</b></div>' +
+        '<div class="focus-goal-track" role="progressbar" aria-label="Today’s focus goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + progress + '"><i style="width:' + progress + '%"></i></div>' +
+        '<label class="focus-goal-control" for="focusGoalSelect"><span>Daily minutes</span><select id="focusGoalSelect">' + options + '</select></label>' +
+      '</section>');
+  }
+
+  function renderFocusRing() {
+    const dial = $('.timer-dial');
+    if (!dial) return;
+    let svg = $('.timer-ring', dial);
+    if (!svg) {
+      const namespace = 'http://www.w3.org/2000/svg';
+      svg = document.createElementNS(namespace, 'svg');
+      svg.classList.add('timer-ring');
+      svg.setAttribute('viewBox', '0 0 200 200');
+      svg.setAttribute('aria-hidden', 'true');
+      const track = document.createElementNS(namespace, 'circle');
+      track.setAttribute('cx', '100'); track.setAttribute('cy', '100'); track.setAttribute('r', '94');
+      track.classList.add('timer-ring-track');
+      const progress = document.createElementNS(namespace, 'circle');
+      progress.setAttribute('id', 'focusProgress');
+      progress.setAttribute('cx', '100'); progress.setAttribute('cy', '100'); progress.setAttribute('r', '94');
+      progress.classList.add('timer-ring-progress');
+      svg.append(track, progress);
+      dial.prepend(svg);
+    }
+    $('.focus-room')?.classList.toggle('is-running', state.focus.running);
+    updateClock();
   }
 
   function finishFocus() {
@@ -596,6 +676,10 @@
   document.addEventListener('change', event => {
     if (event.target.id === 'plannerCourse') { plannerCourse = event.target.value; render(); }
     if (event.target.id === 'focusTaskSelect') { state.focus.taskId = event.target.value; save(); render(); }
+    if (event.target.id === 'focusGoalSelect') {
+      const goal = Number(event.target.value);
+      if ([30, 60, 90, 120, 180, 240].includes(goal)) { state.focus.dailyGoal = goal; save(); render(); }
+    }
     if (event.target.id === 'planBudget') renderPlanChoices(Number(event.target.value) || 90, suggestPlanIds(Number(event.target.value) || 90));
     if (event.target.matches('#planSuggestions input[name="planTask"]')) refreshPlanTotal();
     if (event.target.id === 'importInput' && event.target.files?.[0]) importData(event.target.files[0]);
