@@ -416,7 +416,7 @@ a { color: inherit; }
 .theme-night .search-trigger, .theme-night .button.secondary, .theme-night .filter-select, .theme-night .notes-search input { border-color: #3a3c4d; background: #252737; color: var(--muted); }
 .theme-night .card, .theme-night .course-mini { border-color: #353747; background: var(--surface); }
 .theme-night .today-card-head, .theme-night .task-row, .theme-night .upcoming-item, .theme-night .course-stat-grid, .theme-night .course-next, .theme-night .agenda-head, .theme-night .agenda-task, .theme-night .note-card-foot, .theme-night .course-detail, .theme-night .summary-row, .theme-night .queue-item { border-color: #353747; }
-.theme-night .task-title, .theme-night .course-card-info h3, .theme-night .note-card h3, .theme-night .section-heading h2, .theme-night .agenda-head h3, .theme-night .planner-summary h3, .theme-night .deck-list h3, .theme-night .focus-task-card h3, .theme-night .analytics-card h3, .theme-night .settings-card h3 { color: var(--ink); }
+.theme-night .task-title, .theme-night .course-card-info h3, .theme-night .note-card h3, .theme-night .section-heading h2, .theme-night .agenda-head h3, .theme-night .planner-summary h3, .theme-night .deck-list h3, .theme-night .focus-task-card h3, .theme-night .focus-queue h3, .theme-night .analytics-card h3, .theme-night .settings-card h3 { color: var(--ink); }
 .theme-night .task-check, .theme-night .focus-task-select { border-color: #484a5a; background: #252737; }
 .theme-night .focus-goal { border-top-color: #353747; }
 .theme-night .focus-goal-track { background: #343647; }
