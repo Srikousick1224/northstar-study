@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f5f7" />
+    <meta name="description" content="Northstar is a calmer, smarter study system for classes, assignments, notes and deep work." />
+    <title>Northstar — Find your learning rhythm</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" data-view="overview" aria-label="Northstar overview">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3.2 24.5 15.5 36.8 20l-12.3 4.5L20 36.8l-4.5-12.3L3.2 20l12.3-4.5L20 3.2Z"/><circle cx="20" cy="20" r="3.2"/></svg></span>
+          <span class="brand-word">northstar<span>.</span></span>
+        </a>
+        <div class="semester-switcher"><span class="semester-dot"></span><span><strong>Fall semester</strong><small>2026 · Week 14</small></span><button class="icon-button quiet" data-action="semester-menu" aria-label="Semester options">⌄</button></div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <p class="nav-label">YOUR SPACE</p>
+          <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span><span>Overview</span><kbd>1</kbd></button>
+          <button class="nav-item" data-view="planner"><span class="nav-icon">▦</span><span>Planner</span><span class="nav-count" id="navTaskCount">4</span></button>
+          <button class="nav-item" data-view="courses"><span class="nav-icon">▤</span><span>My courses</span></button>
+          <button class="nav-item" data-view="notes"><span class="nav-icon">▧</span><span>Notes</span></button>
+          <button class="nav-item" data-view="flashcards"><span class="nav-icon">◫</span><span>Flashcards</span><span class="nav-pill">NEW</span></button>
+          <button class="nav-item" data-view="focus"><span class="nav-icon">◉</span><span>Focus room</span></button>
+          <button class="nav-item" data-view="insights"><span class="nav-icon">↗</span><span>Insights</span></button>
+          <p class="nav-label course-nav-label">YOUR COURSES <button data-action="add-course" aria-label="Add course">＋</button></p>
+          <div class="course-nav" id="courseNav"></div>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="streak-card"><span class="streak-flame">✦</span><div><strong><span id="streakCount">8</span> day streak</strong><small>Keep your rhythm going</small></div><span class="streak-spark">↗</span></div>
+          <button class="profile-button" data-action="settings"><span class="avatar">A</span><span class="profile-copy"><strong id="profileName">Alex Morgan</strong><small>Personal workspace</small></span><span class="profile-menu">···</span></button>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="breadcrumbs"><button class="mobile-menu icon-button" data-action="mobile-menu" aria-label="Open menu">☰</button><span class="crumb-muted">Workspace</span><span class="crumb-slash">/</span><strong id="pageCrumb">Overview</strong></div>
+          <div class="topbar-actions"><button class="search-trigger" data-action="search"><span>⌕</span><span>Search anything</span><kbd>⌘ K</kbd></button><button class="icon-button notification-button" data-action="notifications" aria-label="Notifications">♧<i></i></button><button class="top-avatar" data-action="settings" aria-label="Profile settings">A</button></div>
+        </header>
+        <div class="page-wrap" id="pageContent" tabindex="-1"></div>
+      </main>
+    </div>
+    <div id="modalRoot"></div>
+    <div id="toastRoot" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+    <script>
+      if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    </script>
+  </body>
+</html>
+
